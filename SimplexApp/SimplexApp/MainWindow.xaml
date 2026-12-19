@@ -1,0 +1,87 @@
+﻿<Window x:Class="SimplexApp.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Симплекс-метод" Width="1080" Height="688"
+ MinWidth="930" MinHeight="540" WindowStartupLocation="CenterScreen"
+ FontFamily="Segoe UI" FontSize="15" Foreground="#17324B" Background="#EFF4F7">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#E6EFF5"/>
+   <Setter Property="Foreground" Value="#17324B"/>
+   <Setter Property="Padding" Value="14,9"/>
+   <Setter Property="Margin" Value="0,0,7,0"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".78"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="FontWeight" Value="Bold"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Margin" Value="2"/>
+   <Setter Property="Height" Value="36"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="TextAlignment" Value="Center"/>
+   <Setter Property="BorderBrush" Value="#BDD0DC"/>
+   <Setter Property="Foreground" Value="#155580"/>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Padding" Value="6"/>
+   <Setter Property="Margin" Value="6,0,14,0"/>
+  </Style>
+ </Window.Resources>
+ <DockPanel x:Name="Page" Background="#EFF4F7">
+  <DockPanel DockPanel.Dock="Top" Background="#142F49" LastChildFill="False">
+   <TextBlock Text="Симплекс-метод" Foreground="White" FontSize="22" FontWeight="SemiBold" Margin="26,20"/>
+   <TextBlock DockPanel.Dock="Right" Text="МДК.02.03    /    Вариант 1" Foreground="#B4D7E8" Margin="24" VerticalAlignment="Center"/>
+  </DockPanel>
+  <Grid Margin="24,22,24,22">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="56*"/><ColumnDefinition Width="44*"/></Grid.ColumnDefinitions>
+   <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,14,0">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Top" Text="Производственный план" FontSize="21" FontWeight="SemiBold"/>
+     <TextBlock DockPanel.Dock="Top" Text="В строке F укажите коэффициенты цели. Все x ≥ 0, условия вида ≤." Margin="0,6,0,16" Foreground="#4F6576" TextWrapping="Wrap"/>
+     <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+      <TextBlock Text="Переменные" VerticalAlignment="Center"/>
+      <ComboBox Name="Vars" SelectionChanged="ResizeTable"/>
+      <TextBlock Text="Условия" VerticalAlignment="Center"/>
+      <ComboBox Name="Rows" SelectionChanged="ResizeTable"/>
+      <ComboBox Name="Goal" SelectionChanged="ResetOutput">
+       <ComboBoxItem Content="Максимум"/><ComboBoxItem Content="Минимум"/>
+      </ComboBox>
+     </WrapPanel>
+     <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+      <Button Name="Run" Content="Решить" Click="Solve" Background="#00776D" Foreground="White"/>
+      <Button Name="Clear" Content="Очистить" Click="ClearFields"/>
+      <Button Content="Вариант" Click="Example"/>
+      <Button Content="Открыть" Click="Open"/>
+      <Button Content="Сохранить" Click="Save"/>
+     </WrapPanel>
+     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+      <UniformGrid Name="Fields" VerticalAlignment="Top"/>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+   <Border Grid.Column="1" Background="White" CornerRadius="12" Padding="20">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Top" Text="Результат" FontSize="21" FontWeight="SemiBold"/>
+     <TextBlock DockPanel.Dock="Top" Name="Answer" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,10,0,8"/>
+     <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+       <UniformGrid Name="Result" Margin="0,0,0,12"/>
+       <TextBlock Name="Notes" TextWrapping="Wrap" Foreground="#405B70" LineHeight="24"/>
+      </StackPanel>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </DockPanel>
+</Window>
